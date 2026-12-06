@@ -1,0 +1,198 @@
+# PROMPT — DESENVOLVIMENTO DO BOT DISCORD DO LAST DIRECTIVE
+
+Desenvolva um bot completo para o servidor oficial do jogo **Last Directive**, um FPS militar que está em desenvolvimento.
+
+O bot deve ser um projeto independente do site Central de Controle. Não presuma que ele será desenvolvido dentro do mesmo projeto ou no mesmo ambiente do site.
+
+## 1. Objetivo
+
+Criar um bot profissional para administrar, organizar e automatizar o servidor Discord do Last Directive, com integração à Central de Controle para que ambos possam trocar informações e executar ações autorizadas.
+
+## 2. Tecnologias
+
+- Node.js
+- JavaScript puro
+- Discord.js
+- API REST para comunicação com a Central de Controle
+- WebSocket, caso necessário para comunicação em tempo real
+- Integração segura com o backend e banco de dados do site
+
+Não utilize TypeScript.
+
+## 3. Sistema de comandos
+
+Implemente comandos Slash organizados por categorias:
+
+**Moderação**
+- Banir e desbanir membros.
+- Expulsar membros.
+- Silenciar e retirar silenciamento.
+- Advertir membros.
+- Consultar histórico de punições.
+- Gerenciar denúncias.
+- Limpar mensagens.
+- Bloquear e desbloquear canais.
+
+**Administração**
+- Consultar informações do servidor.
+- Consultar informações de membros.
+- Gerenciar cargos autorizados.
+- Configurar canais e categorias.
+- Consultar registros de atividades.
+- Gerenciar configurações do bot.
+
+**Comunidade**
+- Mensagem de boas-vindas.
+- Mensagem de despedida.
+- Sistema de sugestões.
+- Sistema de denúncias.
+- Sistema de tickets, se necessário.
+- Enquetes.
+- Avisos e notificações.
+- Sistema de regras e verificação de membros.
+
+**Equipe**
+- Consultar membros da equipe.
+- Consultar funções e cargos.
+- Notificar equipe.
+- Gerenciar atividades e avisos internos.
+
+## 4. Integração com a Central de Controle
+
+O bot deverá possuir integração com o site por meio de uma API segura.
+
+A integração deverá permitir:
+
+- Enviar eventos do Discord para o backend.
+- Receber comandos autorizados do backend.
+- Sincronizar informações de membros e cargos.
+- Sincronizar punições e denúncias.
+- Enviar registros de moderação.
+- Receber configurações administrativas.
+- Enviar notificações.
+- Atualizar informações de status do bot.
+- Permitir que o site consulte informações do bot.
+- Executar ações no Discord solicitadas pelo painel, respeitando as permissões.
+
+O bot não deve acessar diretamente o banco de dados do site. Toda comunicação com os dados deverá passar pelo backend autorizado.
+
+## 5. Gerenciamento pelo painel
+
+A Central de Controle deverá poder administrar o bot por meio de sua integração com o backend.
+
+Preparar a integração para disponibilizar:
+
+- Status de funcionamento.
+- Estado de conexão com o Discord.
+- Quantidade de servidores e membros.
+- Lista de comandos disponíveis.
+- Histórico de eventos.
+- Registros de erros.
+- Configurações de canais.
+- Configurações de cargos.
+- Configurações de notificações.
+- Ativação e desativação de funcionalidades.
+- Histórico de ações realizadas pelo bot.
+
+Não invente telas ou funcionalidades já existentes no site. A integração deverá fornecer os recursos necessários para que o painel possa apresentá-los.
+
+## 6. Sistemas automatizados
+
+Implementar:
+
+- Boas-vindas e despedidas.
+- Registro de entradas e saídas.
+- Registro de alterações de cargos.
+- Registro de mensagens apagadas ou editadas, respeitando a privacidade.
+- Registro de punições.
+- Alertas de atividades suspeitas.
+- Notificações administrativas.
+- Divulgação de atualizações do jogo.
+- Notificações de playtests e eventos.
+- Publicação de anúncios oficiais somente quando autorizada.
+
+## 7. Segurança e permissões
+
+- Utilizar permissões do Discord de forma adequada.
+- Validar a hierarquia dos cargos antes de executar ações.
+- Não permitir que o bot execute comandos sem autorização.
+- Proteger todas as rotas e comunicações da API.
+- Utilizar autenticação entre o bot e o backend.
+- Aplicar rate limits.
+- Validar os dados recebidos.
+- Registrar ações administrativas.
+- Não expor tokens, segredos ou credenciais.
+- Não colocar informações sensíveis diretamente no código.
+
+O bot deverá respeitar a hierarquia administrativa do Last Directive e as permissões definidas no backend.
+
+## 8. Banco de dados
+
+Preparar a integração para armazenar:
+
+- Configurações do bot.
+- Histórico de punições.
+- Denúncias.
+- Eventos do Discord.
+- Registros de atividades.
+- Configurações de canais e cargos.
+- Histórico de notificações.
+- Informações necessárias para sincronização com o site.
+
+Utilizar a estrutura de banco definida pela Central de Controle, acessando os dados exclusivamente por meio do backend.
+
+## 9. Organização do projeto
+
+Organizar o código em módulos separados:
+
+- `commands`
+- `events`
+- `handlers`
+- `services`
+- `api`
+- `database`
+- `config`
+- `utils`
+- `middlewares`
+- `logs`
+
+Manter o código organizado, modular, reutilizável e preparado para futuras funcionalidades.
+
+## 10. Configuração e documentação
+
+Entregar:
+
+- Arquivo `.env.example`.
+- Instruções para configurar o bot.
+- Instruções para criar e configurar a aplicação no Discord Developer Portal.
+- Instruções para registrar os comandos Slash.
+- Documentação da API de integração.
+- Instruções para executar o bot.
+- Instruções para colocar o bot em produção.
+- Tratamento de erros e logs.
+
+Nunca invente tokens ou credenciais. Utilize variáveis de ambiente.
+
+## 11. Testes e validação
+
+Testar:
+
+- Inicialização e conexão com o Discord.
+- Registro dos comandos.
+- Execução dos comandos.
+- Verificação de permissões.
+- Comunicação com o backend.
+- Recebimento e envio de eventos.
+- Tratamento de falhas na API.
+- Reconexão após perda de conexão.
+- Segurança das operações administrativas.
+
+Não declarar funcionalidades como concluídas sem testar seu funcionamento.
+
+## 12. Resultado esperado
+
+Entregar um bot Discord funcional, independente do site, mas preparado para integração completa com a Central de Controle do Last Directive.
+
+A comunicação entre os dois sistemas deverá ser segura, organizada e documentada.
+
+Priorize uma implementação sólida e funcional. Não crie funcionalidades falsas, não simule integrações e não declare que algo funciona sem que tenha sido implementado e testado.

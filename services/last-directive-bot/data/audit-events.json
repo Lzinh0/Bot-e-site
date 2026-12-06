@@ -1,0 +1,1447 @@
+[
+  {
+    "id": "113fc153-3f6c-42bb-87d1-711e74f6423b",
+    "guildId": "1576788123927584780",
+    "type": "bot.command_failed",
+    "actorId": "1119796186690371655",
+    "targetId": null,
+    "channelId": "1576788125068431403",
+    "details": {
+      "commandName": "admin",
+      "error": "Cannot read properties of null (reading 'members')"
+    },
+    "createdAt": "2026-12-01T16:38:09.267Z"
+  },
+  {
+    "id": "98c2d57f-70d2-46b1-8644-292b52327751",
+    "guildId": "1576788123927584780",
+    "type": "bot.command_failed",
+    "actorId": "1119796186690371655",
+    "targetId": null,
+    "channelId": "1576788125068431403",
+    "details": {
+      "commandName": "admin",
+      "error": "Cannot read properties of null (reading 'members')"
+    },
+    "createdAt": "2026-12-01T16:38:31.912Z"
+  },
+  {
+    "id": "15c8449d-5513-4716-992b-307df720d53e",
+    "guildId": "1576788123927584780",
+    "type": "bot.command_failed",
+    "actorId": "1119796186690371655",
+    "targetId": null,
+    "channelId": "1576788125068431403",
+    "details": {
+      "commandName": "admin",
+      "error": "Cannot read properties of null (reading 'fetchOwner')"
+    },
+    "createdAt": "2026-12-01T16:38:41.618Z"
+  },
+  {
+    "id": "877d3c7c-0043-42f7-a019-64603dc3758a",
+    "guildId": "1576788123927584780",
+    "type": "bot.joined_guild",
+    "actorId": null,
+    "targetId": null,
+    "channelId": null,
+    "details": {
+      "guildName": "BLACKSITE"
+    },
+    "createdAt": "2026-12-01T16:51:03.203Z"
+  },
+  {
+    "id": "812a4988-09fc-48be-af6c-a8c7c96c4165",
+    "guildId": "1576788123927584780",
+    "type": "guild.configuration_changed",
+    "actorId": "1119796186690371655",
+    "targetId": null,
+    "channelId": "1576788125307642001",
+    "details": {
+      "key": "categories.tickets",
+      "value": null
+    },
+    "createdAt": "2026-12-01T17:10:07.797Z"
+  },
+  {
+    "id": "289628b1-cad3-4c62-90ce-415babfa71c0",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1577354772951072799",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124430893086"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-01T20:07:55.080Z"
+  },
+  {
+    "id": "2e690822-921a-4017-a424-b4ab66f260e7",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1577354772951072799",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124325912706"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-01T20:08:11.236Z"
+  },
+  {
+    "id": "9be57f5d-7874-40dc-b3b1-2cc02fe838ca",
+    "guildId": "1576788123927584780",
+    "type": "messages.bulk_deleted",
+    "actorId": "1119796186690371655",
+    "targetId": null,
+    "channelId": "1576788125307641997",
+    "details": {
+      "reason": "Limpeza solicitada pela moderação.",
+      "requestedCount": 100,
+      "deletedCount": 0
+    },
+    "createdAt": "2026-12-01T20:22:03.765Z"
+  },
+  {
+    "id": "ae619a02-6424-456a-8674-cb96333f3bbc",
+    "guildId": "1576788123927584780",
+    "type": "bot.command_failed",
+    "actorId": "1119796186690371655",
+    "targetId": null,
+    "channelId": "1576788125307641999",
+    "details": {
+      "commandName": "community",
+      "error": "Configure o canal de denúncias com `/admin config channel`."
+    },
+    "createdAt": "2026-12-02T05:09:53.551Z"
+  },
+  {
+    "id": "ffabe9d6-0ce3-4fc8-9fc3-3d4a4984d503",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1119796186690371655",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124439158856"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-02T06:15:54.835Z"
+  },
+  {
+    "id": "8390cbd4-9b47-4d94-9396-a21365975dbc",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1577354772951072799",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124430893084"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-02T06:24:10.121Z"
+  },
+  {
+    "id": "22119bee-9734-4e78-9fcd-23a7151c5615",
+    "guildId": "1576788123927584780",
+    "type": "messages.bulk_deleted",
+    "actorId": "1119796186690371655",
+    "targetId": null,
+    "channelId": "1576788125307641999",
+    "details": {
+      "reason": "Limpeza solicitada pela moderação.",
+      "requestedCount": 5,
+      "deletedCount": 2
+    },
+    "createdAt": "2026-12-02T06:28:07.116Z"
+  },
+  {
+    "id": "0827d666-eb96-4073-994d-11929e091e06",
+    "guildId": "1576788123927584780",
+    "type": "member.joined",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "accountCreatedAt": "2023-12-03T13:45:08.655Z"
+    },
+    "createdAt": "2026-12-02T17:23:32.996Z"
+  },
+  {
+    "id": "b6a921aa-91db-48fd-8481-687c8e47b247",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124422643832"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-02T17:23:45.765Z"
+  },
+  {
+    "id": "7626f68e-fada-4a63-8a59-09342f0f1cf9",
+    "guildId": "1576788123927584780",
+    "type": "message.deleted",
+    "actorId": null,
+    "targetId": "1119796186690371655",
+    "channelId": "1576788125307641999",
+    "details": {
+      "messageId": "1577737208264138922",
+      "authorId": "1119796186690371655",
+      "cachedContentLength": null
+    },
+    "createdAt": "2026-12-02T17:24:28.197Z"
+  },
+  {
+    "id": "7c3b6bf3-5a47-4d0c-a83f-bde6bc1b1cf7",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124439158854"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-02T17:36:10.388Z"
+  },
+  {
+    "id": "f2b9a884-a542-4765-8050-7b62ddd19086",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788124439158854"
+      ]
+    },
+    "createdAt": "2026-12-02T17:37:22.598Z"
+  },
+  {
+    "id": "82cb2910-0788-4f6b-b2c3-bdc5961a8fe5",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124430893080"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-02T17:47:29.511Z"
+  },
+  {
+    "id": "dccdf817-9efc-49f9-96e5-5d4b6bdd1b82",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124439158855"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-02T17:48:01.675Z"
+  },
+  {
+    "id": "3d6eb14d-4829-4a61-a474-904ae0b9de39",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788124439158855"
+      ]
+    },
+    "createdAt": "2026-12-02T17:50:04.099Z"
+  },
+  {
+    "id": "22fb9c81-fc5b-43f7-ba5f-3ece98029a0f",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788124430893080"
+      ]
+    },
+    "createdAt": "2026-12-02T17:50:17.389Z"
+  },
+  {
+    "id": "37b9f130-a8dd-4288-afda-baee9763bce9",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124439158856"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-02T17:54:18.676Z"
+  },
+  {
+    "id": "f60acb9e-d763-46de-85a4-b322372c4be3",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788124439158856"
+      ]
+    },
+    "createdAt": "2026-12-02T17:55:24.506Z"
+  },
+  {
+    "id": "51511182-7b35-49fc-896b-32013581d317",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124439158855"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-02T17:55:41.856Z"
+  },
+  {
+    "id": "29a6648d-e38c-4aba-a489-df12196900bd",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788124439158855"
+      ]
+    },
+    "createdAt": "2026-12-02T17:55:53.707Z"
+  },
+  {
+    "id": "9d16f0d6-3d9d-41d7-8cf8-61851afd24f8",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124430893082"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-02T17:55:57.164Z"
+  },
+  {
+    "id": "7e303f6e-9e6e-478a-8cae-de3cd90d3ca3",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788124430893082"
+      ]
+    },
+    "createdAt": "2026-12-02T17:56:12.357Z"
+  },
+  {
+    "id": "7770f87d-d648-4de6-ae99-6e981ba09103",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124439158854"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-02T17:56:41.457Z"
+  },
+  {
+    "id": "008e8764-83e1-4990-a2ac-eaa7bbe070e2",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788124439158854"
+      ]
+    },
+    "createdAt": "2026-12-02T17:57:01.481Z"
+  },
+  {
+    "id": "62af0dee-2123-496b-8fe3-4e509e552780",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124439158856"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-02T17:59:40.034Z"
+  },
+  {
+    "id": "c1f5fed7-f7fb-4e5b-a1d0-7a8d6fed5f28",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788124439158856"
+      ]
+    },
+    "createdAt": "2026-12-02T17:59:56.340Z"
+  },
+  {
+    "id": "68394f3b-988c-4028-bf8f-d9739ebf9513",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788124422643832"
+      ]
+    },
+    "createdAt": "2026-12-02T18:00:22.368Z"
+  },
+  {
+    "id": "e98dd188-a316-42f0-a21f-87166362d52c",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124430893083"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-02T18:00:34.097Z"
+  },
+  {
+    "id": "de5533ec-9237-4cf6-ae25-8fa999bbd0ac",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788124430893083"
+      ]
+    },
+    "createdAt": "2026-12-02T18:00:45.995Z"
+  },
+  {
+    "id": "b6c8f2b5-4f90-4b61-b834-84ed052d529e",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124325912706"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-02T18:00:50.511Z"
+  },
+  {
+    "id": "9f0310d3-c5c3-4fcf-bcaa-cee64ec07f83",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124422643832"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-02T18:01:09.018Z"
+  },
+  {
+    "id": "123ba90a-c5a0-4935-9965-fd6fc319980e",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788124325912706"
+      ]
+    },
+    "createdAt": "2026-12-02T18:02:37.776Z"
+  },
+  {
+    "id": "dea74549-ed15-4403-8a3c-36efb8891571",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124439158854"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-02T18:04:02.598Z"
+  },
+  {
+    "id": "ad2fef61-b1a3-4e1e-a3c6-805f4de62998",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788124439158854"
+      ]
+    },
+    "createdAt": "2026-12-02T18:04:29.427Z"
+  },
+  {
+    "id": "3d718cf2-4404-4476-9ca7-590d670ed80d",
+    "guildId": "1576788123927584780",
+    "type": "messages.bulk_deleted",
+    "actorId": "1119796186690371655",
+    "targetId": null,
+    "channelId": "1576788125307642006",
+    "details": {
+      "reason": "Limpeza solicitada pela moderação.",
+      "requestedCount": 15,
+      "deletedCount": 1
+    },
+    "createdAt": "2026-12-02T19:10:16.611Z"
+  },
+  {
+    "id": "d433ce84-d8e6-40b9-8197-af32706a7da5",
+    "guildId": "1576788123927584780",
+    "type": "message.deleted",
+    "actorId": null,
+    "targetId": "1119796186690371655",
+    "channelId": "1576788125307642006",
+    "details": {
+      "messageId": "1577763746103959594",
+      "authorId": "1119796186690371655",
+      "cachedContentLength": 22
+    },
+    "createdAt": "2026-12-02T19:10:16.617Z"
+  },
+  {
+    "id": "1e0e717e-a265-49fa-a51c-9b45fc11189b",
+    "guildId": "1576788123927584780",
+    "type": "member.joined",
+    "actorId": null,
+    "targetId": "235148962103951360",
+    "channelId": null,
+    "details": {
+      "accountCreatedAt": "2016-10-10T21:18:01.422Z"
+    },
+    "createdAt": "2026-12-02T19:14:29.032Z"
+  },
+  {
+    "id": "64684034-2161-466f-9e70-faf8236dacab",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "235148962103951360",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124430893086"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-02T19:23:21.958Z"
+  },
+  {
+    "id": "dfa31cd4-8558-4e7c-9ba1-506b6461ebb1",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1119796186690371655",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124325912699"
+      ],
+      "removedRoleIds": [
+        "1576788124325912698"
+      ]
+    },
+    "createdAt": "2026-12-02T20:06:27.998Z"
+  },
+  {
+    "id": "d53136d1-ccc5-4c0f-b871-633b3290bbc3",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1119796186690371655",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788124439158855"
+      ]
+    },
+    "createdAt": "2026-12-02T20:06:30.657Z"
+  },
+  {
+    "id": "5a0baf67-7c52-4058-8b0e-7035c1fbae9c",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1119796186690371655",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788123927584785"
+      ]
+    },
+    "createdAt": "2026-12-02T20:06:38.577Z"
+  },
+  {
+    "id": "111ffac6-5774-4198-aeb1-3c3d43679bab",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1119796186690371655",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788124325912703"
+      ]
+    },
+    "createdAt": "2026-12-02T20:06:41.778Z"
+  },
+  {
+    "id": "6b0ed27b-f5f5-45a6-82d6-e91dc1c49794",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1119796186690371655",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124325912698"
+      ],
+      "removedRoleIds": [
+        "1576788124325912699"
+      ]
+    },
+    "createdAt": "2026-12-02T20:06:45.647Z"
+  },
+  {
+    "id": "54d783d7-a1a4-4f68-997d-709840b494da",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1119796186690371655",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788124422643833"
+      ]
+    },
+    "createdAt": "2026-12-02T20:07:10.115Z"
+  },
+  {
+    "id": "749b3439-6516-47d6-8700-326c1d2b1984",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1119796186690371655",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124325912704"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-02T20:16:23.005Z"
+  },
+  {
+    "id": "464e1b5f-0a35-4a11-b666-0579d7ace3a7",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1119796186690371655",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788124325912704"
+      ]
+    },
+    "createdAt": "2026-12-02T20:16:33.567Z"
+  },
+  {
+    "id": "54162b70-095d-468a-b945-164e237fa722",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1119796186690371655",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788124325912705"
+      ]
+    },
+    "createdAt": "2026-12-02T21:13:19.891Z"
+  },
+  {
+    "id": "20ea8c7b-3275-4042-8652-0c72f3414e7c",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1119796186690371655",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124325912705"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-02T21:14:22.018Z"
+  },
+  {
+    "id": "dc8e15d8-6ca0-4170-ac02-470dc33e24fe",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1119796186690371655",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788124325912705"
+      ]
+    },
+    "createdAt": "2026-12-02T21:14:27.210Z"
+  },
+  {
+    "id": "c01ec5c8-d983-436e-9669-6d8df3f87c42",
+    "guildId": "1576788123927584780",
+    "type": "member.joined",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "accountCreatedAt": "2023-12-03T13:45:08.655Z"
+    },
+    "createdAt": "2026-12-02T22:05:02.469Z"
+  },
+  {
+    "id": "3cced0db-3a18-441b-be98-da642f739cf0",
+    "guildId": "1576788123927584780",
+    "type": "member.left",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {},
+    "createdAt": "2026-12-02T22:07:14.036Z"
+  },
+  {
+    "id": "f9067ced-50bc-474b-a170-12a6ef246734",
+    "guildId": "1576788123927584780",
+    "type": "member.joined",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "accountCreatedAt": "2023-12-03T13:45:08.655Z"
+    },
+    "createdAt": "2026-12-02T22:07:17.504Z"
+  },
+  {
+    "id": "a8e34465-abe0-4759-a8cb-d0423ff9bf11",
+    "guildId": "1576788123927584780",
+    "type": "member.left",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {},
+    "createdAt": "2026-12-02T22:08:55.809Z"
+  },
+  {
+    "id": "ad19673c-576b-4d69-9fa0-c3601f00d09f",
+    "guildId": "1576788123927584780",
+    "type": "member.joined",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "accountCreatedAt": "2023-12-03T13:45:08.655Z"
+    },
+    "createdAt": "2026-12-02T22:08:58.255Z"
+  },
+  {
+    "id": "edf0dbf2-d4e4-4795-ab79-c86136ff77d3",
+    "guildId": "1576788123927584780",
+    "type": "member.left",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {},
+    "createdAt": "2026-12-02T22:11:49.913Z"
+  },
+  {
+    "id": "98a95d1d-582d-466c-9fd8-4b9f444eec9a",
+    "guildId": "1576788123927584780",
+    "type": "member.joined",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "accountCreatedAt": "2023-12-03T13:45:08.655Z"
+    },
+    "createdAt": "2026-12-02T22:11:57.615Z"
+  },
+  {
+    "id": "1c957077-dee5-4a77-b882-b490fc4b3861",
+    "guildId": "1576788123927584780",
+    "type": "member.left",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {},
+    "createdAt": "2026-12-02T22:12:32.763Z"
+  },
+  {
+    "id": "5127bdeb-0625-44f9-a10e-3adcbcec0ce9",
+    "guildId": "1576788123927584780",
+    "type": "member.joined",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "accountCreatedAt": "2023-12-03T13:45:08.655Z"
+    },
+    "createdAt": "2026-12-02T22:12:36.030Z"
+  },
+  {
+    "id": "d39d13e3-b96a-4c86-8b8b-63fa371ef3e1",
+    "guildId": "1576788123927584780",
+    "type": "messages.bulk_deleted",
+    "actorId": "1119796186690371655",
+    "targetId": null,
+    "channelId": "1576788125068431410",
+    "details": {
+      "reason": "Limpeza solicitada pela moderação.",
+      "requestedCount": 100,
+      "deletedCount": 11
+    },
+    "createdAt": "2026-12-02T22:13:37.266Z"
+  },
+  {
+    "id": "d1edff68-1623-418b-8cc3-0ea24f241a48",
+    "guildId": "1576788123927584780",
+    "type": "member.left",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {},
+    "createdAt": "2026-12-02T22:13:46.306Z"
+  },
+  {
+    "id": "d22fdb21-26dd-499d-80b0-0b6d7793fa32",
+    "guildId": "1576788123927584780",
+    "type": "member.joined",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "accountCreatedAt": "2023-12-03T13:45:08.655Z"
+    },
+    "createdAt": "2026-12-02T22:13:49.282Z"
+  },
+  {
+    "id": "eb443c33-ecb2-4664-bfb9-52225ff03adf",
+    "guildId": "1576788123927584780",
+    "type": "member.left",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {},
+    "createdAt": "2026-12-02T22:17:32.568Z"
+  },
+  {
+    "id": "c8e4c900-7724-48e6-877e-be4a08c6954f",
+    "guildId": "1576788123927584780",
+    "type": "member.joined",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "accountCreatedAt": "2023-12-03T13:45:08.655Z"
+    },
+    "createdAt": "2026-12-02T22:17:35.736Z"
+  },
+  {
+    "id": "29f54ec2-fa52-4bd7-be70-c137c2f04a59",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124422643832"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-02T22:17:35.928Z"
+  },
+  {
+    "id": "005209b1-758e-4794-97ca-b5b7e2228065",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1577354772951072799",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788124430893084"
+      ]
+    },
+    "createdAt": "2026-12-02T23:53:03.050Z"
+  },
+  {
+    "id": "d5d2778b-95fc-495c-8136-ac8776e3241b",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1061492632737566803",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124422643832"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-02T23:54:23.989Z"
+  },
+  {
+    "id": "ccf27e76-f93e-441e-9f0f-1b934f9f13f4",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1061492632737566803",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124422643833"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-02T23:54:29.730Z"
+  },
+  {
+    "id": "4c2d047d-f4fb-43c7-b5d6-184a6ceceb8a",
+    "guildId": "1576788123927584780",
+    "type": "messages.bulk_deleted",
+    "actorId": "1119796186690371655",
+    "targetId": null,
+    "channelId": "1576788125563224114",
+    "details": {
+      "reason": "Limpeza solicitada pela moderação.",
+      "requestedCount": 100,
+      "deletedCount": 19
+    },
+    "createdAt": "2026-12-02T23:55:39.289Z"
+  },
+  {
+    "id": "7548a1b5-f14b-4070-bf57-06264724be2d",
+    "guildId": "1576788123927584780",
+    "type": "messages.bulk_deleted",
+    "actorId": "1119796186690371655",
+    "targetId": null,
+    "channelId": "1576788125068431407",
+    "details": {
+      "reason": "Limpeza solicitada pela moderação.",
+      "requestedCount": 100,
+      "deletedCount": 34
+    },
+    "createdAt": "2026-12-02T23:55:58.534Z"
+  },
+  {
+    "id": "a76a391c-b064-49fe-b426-2a890e7bb28c",
+    "guildId": "1576788123927584780",
+    "type": "member.joined",
+    "actorId": null,
+    "targetId": "557628352828014614",
+    "channelId": null,
+    "details": {
+      "accountCreatedAt": "2019-03-19T18:15:59.548Z"
+    },
+    "createdAt": "2026-12-02T23:59:37.755Z"
+  },
+  {
+    "id": "4283fbf0-bb8e-4874-8c6c-ee1f7a899814",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "557628352828014614",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124430893086"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-02T23:59:47.110Z"
+  },
+  {
+    "id": "c6ff1d97-c8e0-4ff5-b066-078bdff54f07",
+    "guildId": "1576788123927584780",
+    "type": "messages.bulk_deleted",
+    "actorId": "1119796186690371655",
+    "targetId": null,
+    "channelId": "1576788125307641999",
+    "details": {
+      "reason": "Limpeza solicitada pela moderação.",
+      "requestedCount": 10,
+      "deletedCount": 3
+    },
+    "createdAt": "2026-12-03T00:31:46.059Z"
+  },
+  {
+    "id": "01cf4417-7ddb-449d-8fa0-3bb11e8f92f2",
+    "guildId": "1576788123927584780",
+    "type": "bot.command_failed",
+    "actorId": "1180867320474779678",
+    "targetId": null,
+    "channelId": "1576788125307642006",
+    "details": {
+      "commandName": "moderation",
+      "error": "Você precisa da permissão Ban Members ou de um cargo de moderação configurado."
+    },
+    "createdAt": "2026-12-03T00:32:15.630Z"
+  },
+  {
+    "id": "a9fd6d57-9471-4fa8-acf5-1977beba1e9d",
+    "guildId": "1576788123927584780",
+    "type": "bot.command_failed",
+    "actorId": "1180867320474779678",
+    "targetId": null,
+    "channelId": "1576788125307642006",
+    "details": {
+      "commandName": "moderation",
+      "error": "Você precisa da permissão Moderate Members ou de um cargo de moderação configurado."
+    },
+    "createdAt": "2026-12-03T00:32:38.480Z"
+  },
+  {
+    "id": "3cbd69a9-e1de-45cb-9b3a-54d4b1ba8490",
+    "guildId": "1576788123927584780",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1577354772951072799",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788124325912706"
+      ]
+    },
+    "createdAt": "2026-12-03T00:39:30.661Z"
+  },
+  {
+    "id": "656b4446-2f59-4d48-a433-5f6bd2ce015a",
+    "guildId": "1576788123927584780",
+    "source": "discord",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124325912703"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-03T20:02:11.302Z"
+  },
+  {
+    "id": "bccd128c-0df9-4067-a535-b447cab630fb",
+    "guildId": "1576788123927584780",
+    "source": "discord",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1577766039331282988"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-03T20:02:17.373Z"
+  },
+  {
+    "id": "69dbea7f-12b7-4381-b2fa-e23fdead22a9",
+    "guildId": "1576788123927584780",
+    "source": "discord",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124347146251"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-03T20:02:31.361Z"
+  },
+  {
+    "id": "827061f6-faeb-48b3-8951-87c0f441074c",
+    "guildId": "1576788123927584780",
+    "source": "discord",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124347146252"
+      ],
+      "removedRoleIds": [
+        "1576788124347146251"
+      ]
+    },
+    "createdAt": "2026-12-03T20:02:31.732Z"
+  },
+  {
+    "id": "8fc1b79f-3ff9-41ee-9b6f-c65f56896302",
+    "guildId": "1576788123927584780",
+    "source": "discord",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124388819099"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-03T20:02:33.212Z"
+  },
+  {
+    "id": "3cdbb9f5-3e97-4114-aef1-350ae32a3b24",
+    "guildId": "1576788123927584780",
+    "source": "discord",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124413989008"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-03T20:02:34.675Z"
+  },
+  {
+    "id": "8186ef88-f419-4988-9e56-980958c545ae",
+    "guildId": "1576788123927584780",
+    "source": "discord",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788124347146252"
+      ]
+    },
+    "createdAt": "2026-12-03T20:02:36.840Z"
+  },
+  {
+    "id": "9f571f0b-68a5-4554-999c-1cb09defe580",
+    "guildId": "1576788123927584780",
+    "source": "discord",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124355395613"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-03T20:02:42.540Z"
+  },
+  {
+    "id": "718e5788-1f29-4949-9e9d-f8de282e4aec",
+    "guildId": "1576788123927584780",
+    "source": "discord",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124325912699"
+      ],
+      "removedRoleIds": [
+        "1576788124325912698"
+      ]
+    },
+    "createdAt": "2026-12-03T20:03:04.116Z"
+  },
+  {
+    "id": "f5deda39-ef48-45e2-922f-f77ee6cca590",
+    "guildId": "1576788123927584780",
+    "source": "discord",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124325912700"
+      ],
+      "removedRoleIds": [
+        "1576788124325912699"
+      ]
+    },
+    "createdAt": "2026-12-03T20:03:04.576Z"
+  },
+  {
+    "id": "9b78df17-0451-4c7e-8eaa-49e5af363990",
+    "guildId": "1576788123927584780",
+    "source": "discord",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788124325912705",
+        "1576788124325912700"
+      ]
+    },
+    "createdAt": "2026-12-03T20:03:09.728Z"
+  },
+  {
+    "id": "65384906-a1c9-48ef-b541-9f6db49714ce",
+    "guildId": "1576788123927584780",
+    "source": "discord",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124325912705",
+        "1576788124325912700"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-03T20:03:13.809Z"
+  },
+  {
+    "id": "783b4859-d2d9-49aa-a14d-d936ad33ba35",
+    "guildId": "1576788123927584780",
+    "source": "discord",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124325912699"
+      ],
+      "removedRoleIds": [
+        "1576788124325912700"
+      ]
+    },
+    "createdAt": "2026-12-03T20:03:14.098Z"
+  },
+  {
+    "id": "583d667f-d0b9-4bb3-9669-642fbb2ec9d6",
+    "guildId": "1576788123927584780",
+    "source": "discord",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124325912698"
+      ],
+      "removedRoleIds": [
+        "1576788124325912699"
+      ]
+    },
+    "createdAt": "2026-12-03T20:03:14.330Z"
+  },
+  {
+    "id": "d14832c6-60ee-442a-850c-6e8989d73340",
+    "guildId": "1576788123927584780",
+    "source": "discord",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788124325912705"
+      ]
+    },
+    "createdAt": "2026-12-03T20:03:26.473Z"
+  },
+  {
+    "id": "35725994-a889-4ccb-855a-daf384d7a4eb",
+    "guildId": "1576788123927584780",
+    "source": "discord",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [],
+      "removedRoleIds": [
+        "1576788124325912698"
+      ]
+    },
+    "createdAt": "2026-12-03T20:03:32.523Z"
+  },
+  {
+    "id": "c580abbb-5792-4c0a-b46a-6a3c7b229480",
+    "guildId": "1576788123927584780",
+    "source": "discord",
+    "type": "member.roles_changed",
+    "actorId": null,
+    "targetId": "1180867320474779678",
+    "channelId": null,
+    "details": {
+      "addedRoleIds": [
+        "1576788124325912705",
+        "1576788124325912698"
+      ],
+      "removedRoleIds": []
+    },
+    "createdAt": "2026-12-03T20:03:33.207Z"
+  },
+  {
+    "id": "3b0edde0-937f-4091-ab47-bf25879780a7",
+    "guildId": "1576788123927584780",
+    "source": "discord",
+    "type": "bot.command_failed",
+    "actorId": "1119796186690371655",
+    "targetId": null,
+    "channelId": "1576788125563224115",
+    "details": {
+      "commandName": "community",
+      "error": "O cargo de verificação ainda não foi configurado."
+    },
+    "createdAt": "2026-12-03T20:09:14.762Z"
+  },
+  {
+    "id": "45dfae87-f802-447a-b13d-8f949a3785a4",
+    "guildId": "1576788123927584780",
+    "source": "discord",
+    "type": "bot.command_failed",
+    "actorId": "1180867320474779678",
+    "targetId": null,
+    "channelId": "1576788125563224118",
+    "details": {
+      "commandName": "admin",
+      "error": "Somente o proprietário ou um administrador do servidor pode fazer isso."
+    },
+    "createdAt": "2026-12-03T20:25:17.899Z"
+  },
+  {
+    "id": "98e34438-3816-46f8-bea0-25fa3bce175d",
+    "guildId": "1576788123927584780",
+    "source": "discord",
+    "type": "bot.command_failed",
+    "actorId": "1180867320474779678",
+    "targetId": null,
+    "channelId": "1576788125563224118",
+    "details": {
+      "commandName": "admin",
+      "error": "Somente o proprietário ou um administrador do servidor pode fazer isso."
+    },
+    "createdAt": "2026-12-03T20:25:35.215Z"
+  }
+]

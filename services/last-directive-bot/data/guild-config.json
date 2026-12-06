@@ -1,0 +1,38 @@
+{
+  "1576788123927584780": {
+    "channels": {
+      "welcome": null,
+      "farewell": null,
+      "logs": null,
+      "suggestions": null,
+      "reports": null,
+      "announcements": null,
+      "staff": null,
+      "rules": null
+    },
+    "categories": {
+      "tickets": null,
+      "reports": null,
+      "staff": null,
+      "events": null
+    },
+    "verificationRoleId": null,
+    "moderatorRoleIds": [],
+    "staffRoleIds": [],
+    "features": {
+      "welcome": true,
+      "farewell": true,
+      "roleLogs": true,
+      "messageMetadataLogs": true,
+      "suspiciousActivityAlerts": true,
+      "suggestions": true,
+      "reports": true,
+      "polls": true,
+      "announcements": true,
+      "staffNotifications": true,
+      "rules": true,
+      "verification": true
+    },
+    "lockSnapshots": {}
+  }
+}

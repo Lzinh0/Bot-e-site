@@ -1,0 +1,16 @@
+{
+  "name": "@workspace/last-directive-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "if [ -f .env ]; then node --watch --env-file=.env src/index.js; else node --watch src/index.js; fi",
+    "start": "if [ -f .env ]; then node --env-file=.env src/index.js; else node src/index.js; fi",
+    "test": "node --test",
+    "check": "for file in src/*.js src/services/*.js src/scripts/*.js test/*.js; do node --check \"$file\" || exit 1; done",
+    "inspect-api": "if [ -f .env ]; then node --env-file=.env src/scripts/inspect-central-api.js; else node src/scripts/inspect-central-api.js; fi"
+  },
+  "dependencies": {
+    "discord.js": "^14.28.1"
+  }
+}
