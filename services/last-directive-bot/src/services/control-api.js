@@ -6,18 +6,26 @@ const MAX_REQUESTS_PER_WINDOW = 90;
 const API_ROUTES = Object.freeze({
   ping: ["GET"],
   announcements: ["GET", "POST"],
-  cases: ["GET"],
+  cases: ["GET", "POST"],
   punishments: ["GET", "POST"],
+  "punishments/revoke": ["POST"],
   sync: ["GET"],
   "publish-due": ["POST"],
 });
 const LIST_FILTERS = Object.freeze({
   announcements: new Set(["status", "limit", "id"]),
   cases: new Set(["status", "limit"]),
-  punishments: new Set(),
+  punishments: new Set(["target", "discord_id", "type", "status", "limit"]),
 });
-const ANNOUNCEMENT_STATUSES = new Set(["rascunho", "em_revisao", "aprovado"]);
+const ANNOUNCEMENT_STATUSES = new Set(["rascunho", "em_revisao", "aprovado", "arquivado"]);
+const ANNOUNCEMENT_WRITE_STATUSES = new Set(["rascunho", "em_revisao", "aprovado"]);
+const CASE_STATUSES = new Set(["pendente", "em_analise", "resolvida", "rejeitada"]);
 const PUNISHMENT_TYPES = new Set(["advertencia", "mute", "kick", "ban"]);
+const PUNISHMENT_STATUSES = new Set(["ativo", "expirado", "revogado", "cumprido"]);
+const ANNOUNCEMENT_CATEGORIES = new Set([
+  "oficiais", "atualizacoes", "desenvolvimento", "gameplay", "playtests", "eventos", "avisos",
+]);
+const CASE_SEVERITIES = new Set(["baixa", "media", "alta", "critica"]);
 
 function summarizeShape(value, depth = 0) {
   if (Array.isArray(value)) {
@@ -77,6 +85,25 @@ function requireText(value, field) {
   return value.trim();
 }
 
+function optionalText(value, field, maxLength) {
+  if (value === undefined || value === null || value === "") return undefined;
+  if (typeof value !== "string" || value.length > maxLength) {
+    throw new Error(`Central API field "${field}" must be a string of at most ${maxLength} characters.`);
+  }
+  return value.trim();
+}
+
+function optionalHttpsUrl(value, field, maxLength) {
+  const url = optionalText(value, field, maxLength);
+  if (url === undefined) return undefined;
+  try {
+    if (new URL(url).protocol === "https:") return url;
+  } catch {
+    // Report the same field validation error for malformed and non-HTTPS URLs.
+  }
+  throw new Error(`Central API field "${field}" must be an HTTPS URL of at most ${maxLength} characters.`);
+}
+
 function validateKeys(payload, allowedKeys, route) {
   if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
     throw new Error(`The ${route} request must be a JSON object.`);
@@ -114,32 +141,19 @@ function normalizePunishmentPayload(payload) {
   }
   if (payload.discord_id !== undefined) {
     const discordId = requireText(payload.discord_id, "discord_id");
-    if (!/^\d{17,20}$/.test(discordId)) throw new Error('Central API field "discord_id" must be a Discord user ID.');
+    if (!/^\d{17,25}$/.test(discordId)) throw new Error('Central API field "discord_id" must be a Discord user ID.');
     body.discord_id = discordId;
   }
-  if (payload.duration_minutes !== undefined) {
+  if (payload.duration_minutes !== undefined && payload.duration_minutes !== null) {
     const duration = Number(payload.duration_minutes);
-    if (!Number.isInteger(duration) || duration < 1) {
-      throw new Error('Central API field "duration_minutes" must be an integer of at least 1.');
+    if (!Number.isInteger(duration) || duration < 1 || duration > 5_256_000) {
+      throw new Error('Central API field "duration_minutes" must be an integer from 1 to 5256000.');
     }
     body.duration_minutes = duration;
   }
-  if (payload.evidence !== undefined && payload.evidence !== "") {
-    const evidence = requireText(payload.evidence, "evidence");
-    let evidenceUrl;
-    try {
-      evidenceUrl = new URL(evidence);
-    } catch {
-      throw new Error('Central API field "evidence" must be an HTTPS URL.');
-    }
-    if (evidenceUrl.protocol !== "https:") {
-      throw new Error('Central API field "evidence" must be an HTTPS URL.');
-    }
-    body.evidence = evidence;
-  }
-  if (payload.case_id !== undefined && payload.case_id !== "") {
-    body.case_id = requireText(payload.case_id, "case_id");
-  }
+  if (payload.duration_minutes === null) body.duration_minutes = null;
+  if (payload.evidence !== undefined && payload.evidence !== "") body.evidence = optionalHttpsUrl(payload.evidence, "evidence", 300);
+  if (payload.case_id !== undefined && payload.case_id !== "") body.case_id = optionalText(payload.case_id, "case_id", 64);
   assertBodySize(body);
   return body;
 }
@@ -166,7 +180,7 @@ export function createControlApi({
     logger.warn(`[central-api] ${message}${error ? ` (${error.message})` : ""}`);
   }
 
-  async function request(route, { method = "GET", params, body } = {}) {
+  async function request(route, { method = "GET", params, body, retry = false } = {}) {
     if (!enabled) throw new Error("Central API is not configured.");
     if (!Object.hasOwn(API_ROUTES, route) || !API_ROUTES[route].includes(method)) {
       throw new Error("This route and method are not in the supported Central API contract.");
@@ -191,16 +205,34 @@ export function createControlApi({
       }
     }
 
-    const response = await fetchImpl(url, {
-      method,
-      headers: {
-        Authorization: `Bearer ${apiConfig.controlApiToken}`,
-        Accept: "application/json",
-        ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
-      },
-      ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-    });
+    let response;
+    let attempt = 0;
+    while (true) {
+      try {
+        response = await fetchImpl(url, {
+          method,
+          headers: {
+            Authorization: `Bearer ${apiConfig.controlApiToken}`,
+            Accept: "application/json",
+            ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
+          },
+          ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+          signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+        });
+      } catch (error) {
+        if (!retry || attempt >= 2) throw error;
+        await new Promise((resolve) => setTimeout(resolve, 500 * (2 ** attempt)));
+        attempt += 1;
+        continue;
+      }
+      if (response.status !== 429 || !retry || attempt >= 2) break;
+      const retryAfter = Number(response.headers.get("retry-after"));
+      const delayMs = Number.isFinite(retryAfter) && retryAfter > 0
+        ? Math.min(retryAfter * 1000, 10_000)
+        : 500 * (2 ** attempt);
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+      attempt += 1;
+    }
 
     if (!response.ok) {
       let errorCode = null;
@@ -279,12 +311,27 @@ export function createControlApi({
       throw new Error(`Unsupported ${resource} filter: ${unknownFilters[0]}.`);
     }
     const params = {};
-    if (filters.status) params.status = String(filters.status).slice(0, 64);
-    if (filters.id) params.id = String(filters.id).slice(0, 64);
+    for (const key of ["status", "id", "target", "type"]) {
+      if (filters[key]) {
+        const value = String(filters[key]);
+        const maxLength = key === "target" ? 90 : 64;
+        if (value.length > maxLength) throw new Error(`Central API ${key} filter exceeds ${maxLength} characters.`);
+        params[key] = value;
+      }
+    }
+    if (filters.discord_id) {
+      const discordId = String(filters.discord_id);
+      if (!/^\d{17,25}$/.test(discordId)) throw new Error("Central API discord_id filter must be a Discord user ID.");
+      params.discord_id = discordId;
+    }
+    if (filters.type && !PUNISHMENT_TYPES.has(String(filters.type))) throw new Error("Unsupported punishment type filter.");
+    if (filters.status && resource === "cases" && !CASE_STATUSES.has(String(filters.status))) throw new Error("Unsupported case status filter.");
+    if (filters.status && resource === "punishments" && !PUNISHMENT_STATUSES.has(String(filters.status))) throw new Error("Unsupported punishment status filter.");
+    if (filters.status && resource === "announcements" && !ANNOUNCEMENT_STATUSES.has(String(filters.status))) throw new Error("Unsupported announcement status filter.");
     if (filters.limit !== undefined) {
       const limit = Number(filters.limit);
-      if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
-        throw new Error("Central API list limit must be between 1 and 100.");
+      if (!Number.isInteger(limit) || limit < 1 || limit > 50) {
+        throw new Error("Central API list limit must be between 1 and 50.");
       }
       params.limit = limit;
     }
@@ -293,7 +340,7 @@ export function createControlApi({
 
   async function publishDue() {
     await assertScopes(["announcements:publish"]);
-    const result = await request("publish-due", { method: "POST" });
+    const result = await request("publish-due", { method: "POST", retry: true });
     if (result?.ok === false) {
       throw new Error(`Central API rejected publish-due${getApiErrorCode(result) ? ` (${getApiErrorCode(result)})` : ""}.`);
     }
@@ -312,22 +359,22 @@ export function createControlApi({
   async function createAnnouncement(payload) {
     const allowedKeys = new Set(["title", "category", "body", "channel", "status", "responsible"]);
     validateKeys(payload, allowedKeys, "announcements");
-    const body = {
-      title: requireText(payload.title, "title"),
-      category: requireText(payload.category, "category"),
-      body: requireText(payload.body, "body"),
-    };
+    const title = requireText(payload.title, "title");
+    const category = requireText(payload.category, "category");
+    const announcementText = requireText(payload.body, "body");
+    if (title.length < 3 || title.length > 140) throw new Error('Central API field "title" must contain 3 to 140 characters.');
+    if (!ANNOUNCEMENT_CATEGORIES.has(category)) throw new Error('Central API field "category" is not supported.');
+    if (announcementText.length > 4000) throw new Error('Central API field "body" exceeds 4000 characters.');
+    const body = { title, category, body: announcementText };
     if (payload.channel !== undefined) {
-      const channel = requireText(payload.channel, "channel");
-      if (!/^\d{17,20}$/.test(channel)) throw new Error('Central API field "channel" must be a Discord channel ID.');
-      body.channel = channel;
+      body.channel = optionalText(payload.channel, "channel", 90);
     }
     if (payload.status !== undefined) {
       const status = requireText(payload.status, "status");
-      if (!ANNOUNCEMENT_STATUSES.has(status)) throw new Error('Central API field "status" is not supported.');
+      if (!ANNOUNCEMENT_WRITE_STATUSES.has(status)) throw new Error('Central API field "status" is not supported.');
       body.status = status;
     }
-    if (payload.responsible !== undefined) body.responsible = requireText(payload.responsible, "responsible");
+    if (payload.responsible !== undefined) body.responsible = optionalText(payload.responsible, "responsible", 90);
     assertBodySize(body);
     await assertScopes([
       "announcements:write",
@@ -346,6 +393,11 @@ export function createControlApi({
 
   async function createPunishment(payload) {
     const body = normalizePunishmentPayload(payload);
+    for (const [field, min, max] of [["target", 2, 90], ["reason", 3, 500], ["moderator", 2, 90]]) {
+      if (body[field].length < min || body[field].length > max) {
+        throw new Error(`Central API field "${field}" must contain ${min} to ${max} characters.`);
+      }
+    }
     await assertScopes(["punishments:write"]);
     const result = await request("punishments", { method: "POST", body });
     if (result?.ok === false) {
@@ -358,6 +410,59 @@ export function createControlApi({
     return result;
   }
 
+  async function createCase(payload) {
+    const allowedKeys = new Set(["target", "reason", "reporter", "details", "evidence", "severity"]);
+    validateKeys(payload, allowedKeys, "cases");
+    const target = requireText(payload.target, "target");
+    const reason = requireText(payload.reason, "reason");
+    if (target.length < 2 || target.length > 90) throw new Error('Central API field "target" must contain 2 to 90 characters.');
+    if (reason.length < 3 || reason.length > 160) throw new Error('Central API field "reason" must contain 3 to 160 characters.');
+    const body = { target, reason };
+    const reporter = optionalText(payload.reporter, "reporter", 90);
+    const details = optionalText(payload.details, "details", 2000);
+    const evidence = optionalHttpsUrl(payload.evidence, "evidence", 300);
+    const severity = payload.severity === undefined ? undefined : requireText(payload.severity, "severity");
+    if (reporter !== undefined) body.reporter = reporter;
+    if (details !== undefined) body.details = details;
+    if (evidence !== undefined) body.evidence = evidence;
+    if (severity !== undefined) {
+      if (!CASE_SEVERITIES.has(severity)) throw new Error('Central API field "severity" is not supported.');
+      body.severity = severity;
+    }
+    assertBodySize(body);
+    await assertScopes(["cases:write"]);
+    const result = await request("cases", { method: "POST", body });
+    if (!result || typeof result !== "object" || result.ok !== true || !result.case) {
+      throw new Error(`Central API returned an unexpected case response${getApiErrorCode(result) ? ` (${getApiErrorCode(result)})` : ""}.`);
+    }
+    return result;
+  }
+
+  async function revokePunishment(payload) {
+    const allowedKeys = new Set(["id", "reason", "responsible"]);
+    validateKeys(payload, allowedKeys, "punishments/revoke");
+    const body = { id: requireText(payload.id, "id") };
+    const reason = optionalText(payload.reason, "reason", 500);
+    const responsible = optionalText(payload.responsible, "responsible", 90);
+    if (reason !== undefined) body.reason = reason;
+    if (responsible !== undefined) body.responsible = responsible;
+    await assertScopes(["punishments:write"]);
+    const result = await request("punishments/revoke", { method: "POST", body });
+    if (!result || typeof result !== "object" || result.ok !== true || !result.punishment) {
+      throw new Error(`Central API returned an unexpected punishment revoke response${getApiErrorCode(result) ? ` (${getApiErrorCode(result)})` : ""}.`);
+    }
+    return result;
+  }
+
+  async function revokeLatestActivePunishment({ discordId, type, reason, responsible }) {
+    const result = await list("punishments", { discord_id: discordId, type, status: "ativo", limit: 50 });
+    const records = Array.isArray(result?.punishments) ? result.punishments : [];
+    const active = records.find((item) => item?.status === "ativo" && typeof item.id === "string");
+    if (!active) return { revoked: false, found: false };
+    await revokePunishment({ id: active.id, reason, responsible });
+    return { revoked: true, found: true, punishmentId: active.id };
+  }
+
   return {
     enabled,
     getOverview,
@@ -368,5 +473,8 @@ export function createControlApi({
     validatePunishmentPayload: normalizePunishmentPayload,
     createAnnouncement,
     createPunishment,
+    createCase,
+    revokePunishment,
+    revokeLatestActivePunishment,
   };
 }

@@ -157,6 +157,20 @@ export function createStore({ dataDir = "./data", channelDefaults = {} } = {}) {
       .slice(0, limit);
   }
 
+  async function hasCentralNotification(key) {
+    const notifications = await readJson("central-notifications.json", {});
+    return notifications[key] === true;
+  }
+
+  async function markCentralNotification(key) {
+    await mutateJson("central-notifications.json", {}, async (notifications) => {
+      notifications[key] = true;
+      const keys = Object.keys(notifications);
+      for (const oldKey of keys.slice(0, Math.max(0, keys.length - 5000))) delete notifications[oldKey];
+      return notifications;
+    });
+  }
+
   return {
     root,
     ensureDirectory,
@@ -166,5 +180,7 @@ export function createStore({ dataDir = "./data", channelDefaults = {} } = {}) {
     getWarnings,
     addAuditEvent,
     getAuditEvents,
+    hasCentralNotification,
+    markCentralNotification,
   };
 }
