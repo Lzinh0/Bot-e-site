@@ -1,3 +1,15 @@
+import http from 'http';
+
+const server = http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/plain' });
+  res.end('Last Directive Bot esta online!');
+});
+
+const PORT = process.env.PORT || 3000;
+server.listen(PORT, () => {
+  console.log(`Servidor HTTP rodando na porta ${PORT}`);
+});
+
 import { Client, GatewayIntentBits } from "discord.js";
 import { config, assertRequiredConfig } from "./config.js";
 import { getCommandPayloads } from "./commands.js";
