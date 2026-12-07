@@ -33,8 +33,8 @@ const commandDefinitions = [
             .setMinValue(0)
             .setMaxValue(7),
         )
-        .addStringOption((option) => option.setName("evidencia").setDescription("Link HTTPS da evidência.").setMaxLength(2048))
-        .addStringOption((option) => option.setName("case_id").setDescription("ID do caso na Central.").setMaxLength(120)),
+        .addStringOption((option) => option.setName("evidencia").setDescription("Link HTTPS da evidência.").setMaxLength(300))
+        .addStringOption((option) => option.setName("case_id").setDescription("ID do caso na Central.").setMaxLength(64)),
     )
     .addSubcommand((command) =>
       command
@@ -49,8 +49,8 @@ const commandDefinitions = [
         .setDescription("Expulsa um membro do servidor.")
         .addUserOption((option) => option.setName("membro").setDescription("Membro a expulsar.").setRequired(true))
         .addStringOption((option) => option.setName("motivo").setDescription("Motivo registrado.").setRequired(true).setMaxLength(500))
-        .addStringOption((option) => option.setName("evidencia").setDescription("Link HTTPS da evidência.").setMaxLength(2048))
-        .addStringOption((option) => option.setName("case_id").setDescription("ID do caso na Central.").setMaxLength(120)),
+        .addStringOption((option) => option.setName("evidencia").setDescription("Link HTTPS da evidência.").setMaxLength(300))
+        .addStringOption((option) => option.setName("case_id").setDescription("ID do caso na Central.").setMaxLength(64)),
     )
     .addSubcommand((command) =>
       command
@@ -59,8 +59,8 @@ const commandDefinitions = [
         .addUserOption((option) => option.setName("membro").setDescription("Membro a silenciar.").setRequired(true))
         .addStringOption((option) => option.setName("duracao").setDescription("Minutos inteiros: 30m, 2h ou 7d.").setRequired(true).setMaxLength(50))
         .addStringOption((option) => option.setName("motivo").setDescription("Motivo registrado.").setRequired(true).setMaxLength(500))
-        .addStringOption((option) => option.setName("evidencia").setDescription("Link HTTPS da evidência.").setMaxLength(2048))
-        .addStringOption((option) => option.setName("case_id").setDescription("ID do caso na Central.").setMaxLength(120)),
+        .addStringOption((option) => option.setName("evidencia").setDescription("Link HTTPS da evidência.").setMaxLength(300))
+        .addStringOption((option) => option.setName("case_id").setDescription("ID do caso na Central.").setMaxLength(64)),
     )
     .addSubcommand((command) =>
       command
@@ -75,8 +75,8 @@ const commandDefinitions = [
         .setDescription("Registra uma advertência para um membro.")
         .addUserOption((option) => option.setName("membro").setDescription("Membro advertido.").setRequired(true))
         .addStringOption((option) => option.setName("motivo").setDescription("Motivo registrado.").setRequired(true).setMaxLength(500))
-        .addStringOption((option) => option.setName("evidencia").setDescription("Link HTTPS da evidência.").setMaxLength(2048))
-        .addStringOption((option) => option.setName("case_id").setDescription("ID do caso na Central.").setMaxLength(120)),
+        .addStringOption((option) => option.setName("evidencia").setDescription("Link HTTPS da evidência.").setMaxLength(300))
+        .addStringOption((option) => option.setName("case_id").setDescription("ID do caso na Central.").setMaxLength(64)),
     )
     .addSubcommand((command) =>
       command
@@ -261,7 +261,24 @@ const commandDefinitions = [
             .addIntegerOption((option) => option.setName("limit").setDescription("Limite de registros.").setMinValue(1).setMaxValue(20)),
         )
         .addSubcommand((command) =>
-          command.setName("punishments").setDescription("Consulta punições da Central."),
+          command
+            .setName("punishments")
+            .setDescription("Consulta punicoes da Central.")
+            .addStringOption((option) => option.setName("discord_id").setDescription("ID Discord do membro.").setMinLength(17).setMaxLength(25))
+            .addStringOption((option) => option.setName("target").setDescription("Nome exato registrado.").setMaxLength(90))
+            .addStringOption((option) => option.setName("type").setDescription("Tipo da punicao.").addChoices(
+              { name: "Advertencia", value: "advertencia" },
+              { name: "Silenciamento", value: "mute" },
+              { name: "Expulsao", value: "kick" },
+              { name: "Banimento", value: "ban" },
+            ))
+            .addStringOption((option) => option.setName("status").setDescription("Status da punicao.").addChoices(
+              { name: "Ativa", value: "ativo" },
+              { name: "Expirada", value: "expirado" },
+              { name: "Revogada", value: "revogado" },
+              { name: "Cumprida", value: "cumprido" },
+            ))
+            .addIntegerOption((option) => option.setName("limit").setDescription("Quantidade de registros.").setMinValue(1).setMaxValue(50)),
         ),
     ),
   new SlashCommandBuilder()
@@ -277,9 +294,17 @@ const commandDefinitions = [
     .addSubcommand((command) =>
       command
         .setName("report")
-        .setDescription("Envia uma denúncia privada para a equipe.")
+        .setDescription("Envia uma denuncia privada para a equipe e para a Central.")
         .addUserOption((option) => option.setName("membro").setDescription("Membro denunciado.").setRequired(true))
-        .addStringOption((option) => option.setName("detalhes").setDescription("Descreva o que aconteceu.").setRequired(true).setMaxLength(1500)),
+        .addStringOption((option) => option.setName("motivo").setDescription("Resumo da denuncia.").setRequired(true).setMinLength(3).setMaxLength(160))
+        .addStringOption((option) => option.setName("detalhes").setDescription("Descreva o que aconteceu.").setMaxLength(1500))
+        .addStringOption((option) => option.setName("evidencia").setDescription("Link da evidencia.").setMaxLength(300))
+        .addStringOption((option) => option.setName("gravidade").setDescription("Gravidade do caso.").addChoices(
+          { name: "Baixa", value: "baixa" },
+          { name: "Media", value: "media" },
+          { name: "Alta", value: "alta" },
+          { name: "Critica", value: "critica" },
+        )),
     )
     .addSubcommand((command) =>
       command
@@ -295,8 +320,16 @@ const commandDefinitions = [
       command
         .setName("announce")
         .setDescription("Cria um anúncio na Central; a Central cuida da publicação.")
-        .addStringOption((option) => option.setName("titulo").setDescription("Título do anúncio.").setRequired(true).setMaxLength(200))
-        .addStringOption((option) => option.setName("categoria").setDescription("Categoria do anúncio.").setRequired(true).setMaxLength(80))
+        .addStringOption((option) => option.setName("titulo").setDescription("Título do anúncio.").setRequired(true).setMinLength(3).setMaxLength(140))
+        .addStringOption((option) => option.setName("categoria").setDescription("Categoria do anúncio.").setRequired(true).setMaxLength(80).addChoices(
+          { name: "Oficiais", value: "oficiais" },
+          { name: "Atualizacoes", value: "atualizacoes" },
+          { name: "Desenvolvimento", value: "desenvolvimento" },
+          { name: "Gameplay", value: "gameplay" },
+          { name: "Playtests", value: "playtests" },
+          { name: "Eventos", value: "eventos" },
+          { name: "Avisos", value: "avisos" },
+        ))
         .addStringOption((option) => option.setName("mensagem").setDescription("Texto do anúncio.").setRequired(true).setMaxLength(1800))
         .addStringOption((option) =>
           option
@@ -357,6 +390,8 @@ function safeApiValue(value) {
 function formatCentralList(resource, payload) {
   const records = Array.isArray(payload?.[resource])
     ? payload[resource]
+    : payload?.[resource.slice(0, -1)] && typeof payload[resource.slice(0, -1)] === "object"
+      ? [payload[resource.slice(0, -1)]]
     : Array.isArray(payload)
       ? payload
       : null;
@@ -478,6 +513,25 @@ async function saveCentralPunishment(controlApi, audit, interaction, target, pay
     : "";
 }
 
+async function syncCentralRevoke(controlApi, targetId, type, reason, responsible) {
+  if (!controlApi?.enabled) return " A Central não está configurada; a reversão ficou somente no Discord e na auditoria local.";
+  try {
+    const result = await controlApi.revokeLatestActivePunishment({ discordId: targetId, type, reason, responsible });
+    return result.found ? "" : " Não havia punição ativa correspondente na Central para revogar.";
+  } catch (error) {
+    return ` A reversão ocorreu no Discord, mas não foi sincronizada com a Central (${error.message}). Não repita a ação.`;
+  }
+}
+
+function markExpectedPunishmentEvent(client, targetId, type, action) {
+  client.expectedPunishmentEvents ??= new Map();
+  const now = Date.now();
+  for (const [key, expiresAt] of client.expectedPunishmentEvents) {
+    if (expiresAt <= now) client.expectedPunishmentEvents.delete(key);
+  }
+  client.expectedPunishmentEvents.set(`${targetId}:${type}:${action}`, now + 30_000);
+}
+
 async function handleModeration(interaction, context) {
   const { store, audit, controlApi } = context;
   const guildConfig = await store.getGuildConfig(interaction.guildId);
@@ -493,6 +547,7 @@ async function handleModeration(interaction, context) {
     const centralPayload = makePunishmentPayload(interaction, target, "ban", reason);
     await prepareCentralPunishment(controlApi, centralPayload);
     const days = interaction.options.getInteger("dias") ?? 0;
+    markExpectedPunishmentEvent(context.client, target.id, "ban", "add");
     await interaction.guild.members.ban(target, {
       deleteMessageSeconds: days * 86_400,
       reason: `${reason} | by ${interaction.user.id}`,
@@ -515,9 +570,11 @@ async function handleModeration(interaction, context) {
     const userId = interaction.options.getString("usuario_id", true);
     if (!/^\d{17,20}$/.test(userId)) throw new Error("O ID informado não parece ser um ID válido do Discord.");
     const reason = getReason(interaction);
+    markExpectedPunishmentEvent(context.client, userId, "ban", "remove");
     const user = await interaction.guild.members.unban(userId, `${reason} | by ${interaction.user.id}`);
     const auditWarning = await tryLogModAction(audit, interaction, "member.unbanned", userId, reason);
-    return `O banimento de ${user.tag} foi removido.${auditWarning}`;
+    const centralWarning = await syncCentralRevoke(controlApi, userId, "ban", reason, interaction.user.tag);
+    return `O banimento de ${user.tag} foi removido.${auditWarning}${centralWarning}`;
   }
 
   if (action === "kick") {
@@ -528,6 +585,7 @@ async function handleModeration(interaction, context) {
     const reason = getReason(interaction);
     const centralPayload = makePunishmentPayload(interaction, target, "kick", reason);
     await prepareCentralPunishment(controlApi, centralPayload);
+    markExpectedPunishmentEvent(context.client, target.id, "kick", "remove");
     await target.kick(`${reason} | by ${interaction.user.id}`);
     const auditWarning = await tryLogModAction(audit, interaction, "member.kicked", target.id, reason);
     const syncWarning = await saveCentralPunishment(controlApi, audit, interaction, target, centralPayload);
@@ -547,6 +605,7 @@ async function handleModeration(interaction, context) {
       }
       const centralPayload = makePunishmentPayload(interaction, target, "mute", reason, milliseconds / 60_000);
       await prepareCentralPunishment(controlApi, centralPayload);
+      markExpectedPunishmentEvent(context.client, target.id, "mute", "add");
       await target.timeout(milliseconds, `${reason} | by ${interaction.user.id}`);
       const auditWarning = await tryLogModAction(audit, interaction, "member.timed_out", target.id, reason, {
         durationMs: milliseconds,
@@ -554,9 +613,14 @@ async function handleModeration(interaction, context) {
       const syncWarning = await saveCentralPunishment(controlApi, audit, interaction, target, centralPayload);
       return `${target.user.tag} recebeu silenciamento por ${formatDuration(milliseconds)}.${auditWarning}${syncWarning}`;
     }
+    const wasTimedOut = Boolean(target.communicationDisabledUntilTimestamp && target.communicationDisabledUntilTimestamp > Date.now());
+    if (wasTimedOut) markExpectedPunishmentEvent(context.client, target.id, "mute", "remove");
     await target.timeout(null, `${reason} | by ${interaction.user.id}`);
     const auditWarning = await tryLogModAction(audit, interaction, "member.timeout_removed", target.id, reason);
-    return `O silenciamento de ${target.user.tag} foi removido.${auditWarning}`;
+    const centralWarning = wasTimedOut
+      ? await syncCentralRevoke(controlApi, target.id, "mute", reason, interaction.user.tag)
+      : " Não havia timeout ativo no Discord para sincronizar.";
+    return `O silenciamento de ${target.user.tag} foi removido.${auditWarning}${centralWarning}`;
   }
 
   if (action === "warn") {
@@ -575,6 +639,15 @@ async function handleModeration(interaction, context) {
       createdAt: new Date().toISOString(),
     };
     await store.addWarning(warning);
+    let dmWarning = "";
+    try {
+      await target.send({
+        embeds: [buildSafeEmbed({ title: "Advertência do servidor", description: reason, color: 0xdc2626 })],
+        allowedMentions: { parse: [] },
+      });
+    } catch {
+      dmWarning = " Não foi possível enviar a advertência por mensagem privada.";
+    }
     const auditWarning = await tryLogModAction(
       audit,
       interaction,
@@ -584,7 +657,7 @@ async function handleModeration(interaction, context) {
       { warningId: warning.id },
     );
     const syncWarning = await saveCentralPunishment(controlApi, audit, interaction, target, centralPayload);
-    return `Advertência registrada para ${target.user.tag}.${auditWarning}${syncWarning}`;
+    return `Advertência registrada para ${target.user.tag}.${auditWarning}${syncWarning}${dmWarning}`;
   }
 
   if (action === "warnings") {
@@ -705,6 +778,11 @@ async function handleAdmin(interaction, context) {
       filters.limit = interaction.options.getInteger("limit") ?? undefined;
     } else if (action === "punishments") {
       resource = "punishments";
+      filters.discord_id = interaction.options.getString("discord_id") ?? undefined;
+      filters.target = interaction.options.getString("target") ?? undefined;
+      filters.type = interaction.options.getString("type") ?? undefined;
+      filters.status = interaction.options.getString("status") ?? undefined;
+      filters.limit = interaction.options.getInteger("limit") ?? undefined;
     } else {
       throw new Error("Consulta da Central desconhecida.");
     }
@@ -899,13 +977,7 @@ async function handleCommunity(interaction, context) {
     const channel = await interaction.guild.channels.fetch(guildConfig.channels.suggestions);
     if (!channel?.isTextBased()) throw new Error("O canal de sugestões configurado não está disponível.");
     const message = await channel.send({
-      embeds: [
-        buildSafeEmbed({
-          title: `Sugestão: ${title}`,
-          description: body,
-          color: 0x2563eb,
-        }).setFooter({ text: `Enviada por ${interaction.user.tag}` }),
-      ],
+      embeds: [buildSafeEmbed({ title: `Sugestão: ${title}`, description: body, color: 0x2563eb }).setFooter({ text: `Enviada por ${interaction.user.tag}` })],
       allowedMentions: { parse: [] },
     });
     await message.react("👍");
@@ -924,7 +996,10 @@ async function handleCommunity(interaction, context) {
     if (!guildConfig.channels.reports) throw new Error("Configure o canal de denúncias com `/admin config channel`.");
     if (guildConfig.features.reports === false) throw new Error("O sistema de denúncias está desativado.");
     const target = interaction.options.getUser("membro", true);
-    const details = requiredText(interaction.options.getString("detalhes", true), "Os detalhes");
+    const reason = requiredText(interaction.options.getString("motivo", true), "O motivo");
+    const details = interaction.options.getString("detalhes")?.trim() || "";
+    const evidence = interaction.options.getString("evidencia")?.trim() || "";
+    const severity = interaction.options.getString("gravidade") ?? "media";
     const channel = await interaction.guild.channels.fetch(guildConfig.channels.reports);
     if (!channel?.isTextBased()) throw new Error("O canal de denúncias configurado não está disponível.");
     await requireBotChannelPermissions(interaction.guild, channel, "moderação");
@@ -933,25 +1008,60 @@ async function handleCommunity(interaction, context) {
     ) {
       throw new Error("O canal de denúncias precisa ser privado para @everyone antes de receber relatos.");
     }
-    const message = await channel.send({
-      embeds: [
-        buildSafeEmbed({
-          title: "Nova denúncia",
-          description: `**Denunciado:** <@${target.id}> (\`${target.id}\`)\n**Relato:** ${details}`,
+    let centralCase = null;
+    let centralError = null;
+    if (controlApi?.enabled) {
+      try {
+        const created = await controlApi.createCase({
+          target: target.tag,
+          reason,
+          reporter: interaction.user.tag,
+          ...(details ? { details } : {}),
+          ...(evidence ? { evidence } : {}),
+          severity,
+        });
+        centralCase = created.case;
+      } catch (error) {
+        centralError = error.message;
+      }
+    } else {
+      centralError = "integração não configurada";
+    }
+    let message;
+    try {
+      message = await channel.send({
+        embeds: [buildSafeEmbed({
+          title: "Nova denuncia",
+          description: "**Denunciado:** <@" + target.id + "> (`" + target.id + "`)\n**Motivo:** " + reason + (details ? "\n**Relato:** " + details : "") + (evidence ? "\n**Evidencia:** " + evidence : "") + "\n**Gravidade:** " + severity + (centralCase?.id ? "\n**Caso Central:** " + safeApiValue(centralCase.id) : ""),
           color: 0xdc2626,
-        }).setFooter({ text: `Enviada por ${interaction.user.tag} (${interaction.user.id})` }),
-      ],
-      allowedMentions: { parse: [] },
-    });
+        }).setFooter({ text: "Enviada por " + interaction.user.tag + " (" + interaction.user.id + ")" })],
+        allowedMentions: { parse: [] },
+      });
+    } catch (error) {
+      if (!centralCase?.id) throw error;
+      await audit.record({
+        guildId: interaction.guildId,
+        type: "community.report_created",
+        actorId: interaction.user.id,
+        targetId: target.id,
+        details: { centralCaseId: centralCase.id, severity, discordChannelDeliveryFailed: true },
+      });
+      return "Denuncia registrada na Central (caso " + safeApiValue(centralCase.id) + "), mas nao consegui publica-la no canal de moderacao.";
+    }
     await audit.record({
       guildId: interaction.guildId,
       type: "community.report_created",
       actorId: interaction.user.id,
       targetId: target.id,
       channelId: channel.id,
-      details: { messageId: message.id },
+      details: { messageId: message.id, centralCaseId: centralCase?.id ?? null, severity },
     });
-    return "Sua denúncia foi enviada de forma privada à equipe.";
+    if (centralCase?.id) {
+      await store.markCentralNotification(`${interaction.guildId}:cases:${centralCase.id}`);
+    }
+    return centralError
+      ? `Sua denúncia foi enviada à equipe no Discord, mas não foi registrada na Central (${centralError}).`
+      : `Sua denúncia foi enviada à equipe e registrada na Central (caso ${safeApiValue(centralCase.id)}).`;
   }
 
   if (action === "poll") {

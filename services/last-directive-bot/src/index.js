@@ -4,6 +4,7 @@ import { getCommandPayloads } from "./commands.js";
 import { registerEvents } from "./events.js";
 import { createAuditService } from "./services/audit.js";
 import { createControlApi } from "./services/control-api.js";
+import { createCentralNotifications } from "./services/central-notifications.js";
 import { createPublishDueScheduler } from "./services/publish-due-scheduler.js";
 import { createStore } from "./services/store.js";
 
@@ -18,7 +19,6 @@ const store = createStore({
   },
 });
 const controlApi = createControlApi({ logger });
-const publishDueScheduler = createPublishDueScheduler({ controlApi, logger });
 const audit = createAuditService({ store, logger });
 const client = new Client({
   intents: [
@@ -30,6 +30,13 @@ const client = new Client({
 });
 
 client.controlApi = controlApi;
+const centralNotifications = createCentralNotifications({ client, store, controlApi, logger });
+const publishDueScheduler = createPublishDueScheduler({
+  controlApi,
+  logger,
+  dataDir: config.dataDir,
+  pollCentral: () => centralNotifications.poll(),
+});
 registerEvents(client, { store, audit, logger });
 
 client.once("clientReady", async (readyClient) => {

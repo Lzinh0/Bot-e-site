@@ -1,7 +1,60 @@
-import { EmbedBuilder } from "discord.js";
+import { AuditLogEvent, EmbedBuilder } from "discord.js";
 
 function safeErrorText(error) {
   return error instanceof Error ? error.message : "Erro desconhecido";
+}
+
+function consumeExpectedPunishmentEvent(client, targetId, type, action) {
+  const key = `${targetId}:${type}:${action}`;
+  const expiresAt = client.expectedPunishmentEvents?.get(key);
+  if (!expiresAt) return false;
+  client.expectedPunishmentEvents.delete(key);
+  return expiresAt > Date.now();
+}
+
+async function findRecentAuditEntry(guild, type, targetId) {
+  try {
+    const logs = await guild.fetchAuditLogs({ type, limit: 10 });
+    return logs.entries.find((entry) =>
+      entry.targetId === targetId && Date.now() - entry.createdTimestamp < 30_000,
+    ) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+async function recordExternalPunishment(client, guild, target, type, fallbackReason, durationMinutes) {
+  if (!client.controlApi?.enabled) return;
+  const entry = await findRecentAuditEntry(
+    guild,
+    type === "ban" ? AuditLogEvent.MemberBanAdd : type === "kick" ? AuditLogEvent.MemberKick : AuditLogEvent.MemberUpdate,
+    target.id,
+  );
+  const payload = {
+    target: target.tag ?? target.username ?? target.id,
+    type: type === "timeout" ? "mute" : type,
+    reason: entry?.reason?.slice(0, 500) || fallbackReason,
+    moderator: entry?.executor?.tag || "Equipe do Discord",
+    discord_id: target.id,
+    ...(durationMinutes ? { duration_minutes: durationMinutes } : {}),
+  };
+  let recentRecords = null;
+  try {
+    recentRecords = await client.controlApi.list("punishments", {
+      discord_id: target.id,
+      type: payload.type,
+      limit: 50,
+    });
+  } catch {
+    // Read scope is useful for duplicate protection but is not required to write the punishment.
+  }
+  const alreadyRecorded = (recentRecords?.punishments ?? []).some((record) => {
+    if (record?.discord_id !== target.id || record?.type !== payload.type) return false;
+    const createdAt = Date.parse(record.created_date);
+    return Number.isFinite(createdAt) && Date.now() - createdAt >= 0 && Date.now() - createdAt < 60_000;
+  });
+  if (alreadyRecorded) return;
+  await client.controlApi.createPunishment(payload);
 }
 
 export function registerEvents(client, { store, audit, logger = console }) {
@@ -79,6 +132,17 @@ export function registerEvents(client, { store, audit, logger = console }) {
         type: "member.left",
         targetId: member.id,
       });
+      if (consumeExpectedPunishmentEvent(client, member.id, "kick", "remove")) return;
+      const kickEntry = await findRecentAuditEntry(member.guild, AuditLogEvent.MemberKick, member.id);
+      if (kickEntry) {
+        await recordExternalPunishment(
+          client,
+          member.guild,
+          member.user,
+          "kick",
+          "Expulsão aplicada diretamente no Discord.",
+        );
+      }
     }),
   );
 
@@ -101,25 +165,74 @@ export function registerEvents(client, { store, audit, logger = console }) {
   );
 
   client.on("guildBanAdd", (ban) =>
-    run("guildBanAdd", () =>
-      audit.record({
+    run("guildBanAdd", async () => {
+      await audit.record({
         guildId: ban.guild.id,
         type: "member.banned",
         targetId: ban.user.id,
         details: { source: "discord_gateway" },
-      }),
-    ),
+      });
+      if (consumeExpectedPunishmentEvent(client, ban.user.id, "ban", "add")) return;
+      await recordExternalPunishment(client, ban.guild, ban.user, "ban", "Banimento aplicado diretamente no Discord.");
+    }),
   );
 
   client.on("guildBanRemove", (ban) =>
-    run("guildBanRemove", () =>
-      audit.record({
+    run("guildBanRemove", async () => {
+      await audit.record({
         guildId: ban.guild.id,
         type: "member.unbanned",
         targetId: ban.user.id,
         details: { source: "discord_gateway" },
-      }),
-    ),
+      });
+      if (consumeExpectedPunishmentEvent(client, ban.user.id, "ban", "remove")) return;
+      if (client.controlApi?.enabled) {
+        await client.controlApi.revokeLatestActivePunishment({
+          discordId: ban.user.id,
+          type: "ban",
+          reason: "Banimento removido diretamente no Discord.",
+          responsible: "Equipe do Discord",
+        });
+      }
+    }),
+  );
+
+  client.on("guildMemberUpdate", (oldMember, newMember) =>
+    run("guildMemberTimeout", async () => {
+      const oldUntil = oldMember.communicationDisabledUntilTimestamp ?? 0;
+      const newUntil = newMember.communicationDisabledUntilTimestamp ?? 0;
+      const now = Date.now();
+      const hadActiveTimeout = oldUntil > now;
+      const hasActiveTimeout = newUntil > now;
+      if (!hadActiveTimeout && hasActiveTimeout) {
+        await audit.record({
+          guildId: newMember.guild.id,
+          type: "member.timed_out_external",
+          targetId: newMember.id,
+          details: { until: new Date(newUntil).toISOString() },
+        });
+        if (consumeExpectedPunishmentEvent(client, newMember.id, "mute", "add")) return;
+        const minutes = Math.max(1, Math.ceil((newUntil - now) / 60_000));
+        await recordExternalPunishment(client, newMember.guild, newMember.user, "timeout", "Silenciamento aplicado diretamente no Discord.", minutes);
+        return;
+      }
+      if (hadActiveTimeout && !hasActiveTimeout) {
+        await audit.record({
+          guildId: newMember.guild.id,
+          type: "member.timeout_removed_external",
+          targetId: newMember.id,
+        });
+        if (consumeExpectedPunishmentEvent(client, newMember.id, "mute", "remove")) return;
+        if (oldUntil > now && client.controlApi?.enabled) {
+          await client.controlApi.revokeLatestActivePunishment({
+            discordId: newMember.id,
+            type: "mute",
+            reason: "Silenciamento removido diretamente no Discord.",
+            responsible: "Equipe do Discord",
+          });
+        }
+      }
+    }),
   );
 
   client.on("messageDelete", (message) =>
